@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgama <mgama@student.42lyon.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/23 14:23:02 by mgama             #+#    #+#             */
-/*   Updated: 2026/04/23 14:32:11 by mgama            ###   ########.fr       */
+/*   Created: 2026/05/18 11:04:07 by mgama             #+#    #+#             */
+/*   Updated: 2026/06/04 18:40:17 by mgama            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,25 @@
 #include "time.h"
 
 void
-ksleep(uint32_t ms)
+kmsleep(uint32_t ms)
 {
 	uint32_t delay_jiffies = (ms * HZ) / 1000;
 	uint32_t end = jiffies + delay_jiffies;
 
 	while (jiffies < end)
 	{
-		asm volatile("hlt"); 
+		__asm__ volatile("hlt"); 
+	}
+}
+
+void
+ksleep(uint32_t s)
+{
+	uint32_t delay_jiffies = (s * HZ);
+	uint32_t end = jiffies + delay_jiffies;
+
+	while (jiffies < end)
+	{
+		__asm__ volatile("hlt"); 
 	}
 }

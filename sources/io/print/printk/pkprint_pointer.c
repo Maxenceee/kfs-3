@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pkprint_pointer_bonus.c                           :+:      :+:    :+:   */
+/*   pkprint_pointer.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgama <mgama@student.42lyon.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2022/11/20 15:47:22 by mgama             #+#    #+#             */
-/*   Updated: 2026/04/23 13:17:27 by mgama            ###   ########.fr       */
+/*   Created: 2026/05/19 10:59:15 by mgama             #+#    #+#             */
+/*   Updated: 2026/05/19 10:59:16 by mgama            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static void	pkprint_in_pointer_spaces(char *pointer, uint32_t or,
 {
 	uint32_t	len;
 
-	len = pkstrlen(pointer);
+	len = kstrlen(pointer);
 	if (or)
 		pkputstrprec("0x", 2, count, flags.attrib);
 	if (flags.dot >= 0)
@@ -47,8 +47,8 @@ void	pkprint_pointer(uint32_t ull, int *count, t_flags flags)
 		pointer = pkstrdup("(nil)");
 	if (!pointer)
 		return ;
-	len = pkstrlen(pointer);
-	pointer = pkstr_tolower(pointer);
+	len = kstrlen(pointer);
+	pointer = kstr_tolower(pointer);
 	if ((uint32_t)flags.dot < len)
 		flags.dot = len;
 	if (flags.minus == 1)

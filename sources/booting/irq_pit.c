@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgama <mgama@student.42lyon.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/23 14:13:12 by mgama             #+#    #+#             */
-/*   Updated: 2026/04/23 15:22:23 by mgama            ###   ########.fr       */
+/*   Created: 2026/05/18 11:04:50 by mgama             #+#    #+#             */
+/*   Updated: 2026/06/04 18:42:08 by mgama            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,5 +19,5 @@ volatile uint32_t jiffies = 0;
 void
 _irq_pit_handler(void)
 {
-    jiffies++;
+	jiffies++;
 }

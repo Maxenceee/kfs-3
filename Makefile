@@ -19,10 +19,11 @@ RM              =   rm -rf
 CFLAGS          =   -m32 -fno-builtin -fno-stack-protector \
                     -nostdlib -nodefaultlibs -ffreestanding \
                     -fno-pie -Wall \
-					-I $(INCLUDES_DIR) -I $(SOURCE_DIR)
+					-I $(INCLUDES_DIR) -I $(SOURCE_DIR) \
+					-g -O0
 # 					-Wextra -Werror 
 
-ASMFLAGS        =   -f elf32
+ASMFLAGS        =   -f elf32 -g -F dwarf
 LDFLAGS         =   -m32 -T linker.ld -nostdlib -nodefaultlibs -no-pie
 
 define GRUB_CONFIG
@@ -72,11 +73,14 @@ fclean: clean
 	@echo "$(RED)Cleaning $(NAME)$(DEFAULT)"
 	@$(RM) $(NAME) $(ISO_NAME)
 
+run-iso: $(ISO_NAME)
+	qemu-system-i386 -cdrom $(ISO_NAME) -vga std
+
 run-kernel: $(NAME)
 	qemu-system-i386 -kernel $(NAME) -vga std
 
-run-iso: $(ISO_NAME)
-	qemu-system-i386 -cdrom $(ISO_NAME) -vga std
+run-debug: $(NAME)
+	qemu-system-i386 -kernel $(NAME) -vga std -s -S
 
 re: fclean all
 

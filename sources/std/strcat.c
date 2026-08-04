@@ -1,43 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pkstrlcat_bonus.c                                 :+:      :+:    :+:   */
+/*   strcat.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgama <mgama@student.42lyon.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2022/11/07 13:59:56 by mgama             #+#    #+#             */
-/*   Updated: 2026/04/23 13:04:48 by mgama            ###   ########.fr       */
+/*   Created: 2026/05/19 10:38:22 by mgama             #+#    #+#             */
+/*   Updated: 2026/05/19 10:38:23 by mgama            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "_printk.h"
-#include "io/print/print.h"
+#include "std/std.h"
 
-int	pkstrlcat(char *dest, char *src, uint32_t size)
+char	*kstrcpy(char *dest, char *src)
 {
-	char	*d;
-	char	*s;
-	uint32_t	n;
-	uint32_t	dlen;
+	uint32_t	i;
 
-	d = dest;
-	s = src;
-	n = size;
-	while (n-- != 0 && *d != '\0')
-		d++;
-	dlen = d - dest;
-	n = size - dlen;
-	if (n == 0)
-		return (dlen + (int)pkstrlen(s));
-	while (*s != '\0')
+	i = 0;
+	while (*src != '\0')
 	{
-		if (n != 1)
-		{
-			*d++ = *s;
-			n--;
-		}
-		s++;
+		dest[i] = *src;
+		src++;
+		i++;
 	}
-	*d = '\0';
-	return (dlen + (s - src));
+	while (dest[i])
+	{
+		dest[i] = '\0';
+		i++;
+	}
+	return (dest);
+}
+
+char	*kstrcat(char *dest, char *src)
+{
+	kstrcpy(dest + kstrlen(dest), src);
+	return (dest);
 }

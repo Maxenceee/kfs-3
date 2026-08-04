@@ -1,39 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pkstrcat_bonus.c                                  :+:      :+:    :+:   */
+/*   kmain.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgama <mgama@student.42lyon.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2022/09/04 19:13:52 by mgama             #+#    #+#             */
-/*   Updated: 2026/04/23 13:04:18 by mgama            ###   ########.fr       */
+/*   Created: 2026/05/18 10:42:57 by mgama             #+#    #+#             */
+/*   Updated: 2026/06/09 17:31:43 by mgama            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "_printk.h"
-#include "io/print/print.h"
+#ifndef MEMORY_H
+#define MEMORY_H
 
-char	*pkstrcpy(char *dest, char *src)
-{
-	uint32_t	i;
+#define KERNEL_VIRT_BASE 0xC0000000
+#define PHYS_TO_VIRT(addr) ((uint32_t)(addr) + KERNEL_VIRT_BASE)
 
-	i = 0;
-	while (*src != '\0')
-	{
-		dest[i] = *src;
-		src++;
-		i++;
-	}
-	while (dest[i])
-	{
-		dest[i] = '\0';
-		i++;
-	}
-	return (dest);
-}
+#define PAGE_FLAG_PRESENT   (1 << 0)
+#define PAGE_FLAG_WRITE     (1 << 1)
 
-char	*pkstrcat(char *dest, char *src)
-{
-	pkstrcpy(dest + pkstrlen(dest), src);
-	return (dest);
-}
+extern uint32_t initial_page_dir[1024];
+
+void    init_memory(uint32_t memhigh, uint32_t physical_addr_alloc_start);
+
+void    invalidate(uint32_t vaddr);
+
+#endif /* MEMORY_H */

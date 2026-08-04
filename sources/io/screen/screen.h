@@ -5,20 +5,21 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgama <mgama@student.42lyon.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/20 16:26:25 by mgama             #+#    #+#             */
-/*   Updated: 2026/04/23 12:25:44 by mgama            ###   ########.fr       */
+/*   Created: 2026/05/18 11:04:38 by mgama             #+#    #+#             */
+/*   Updated: 2026/06/05 12:44:00 by mgama            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SCREEN_H
 #define SCREEN_H
 
-#include <types.h>
+#include "types.h"
 
 #define VGA_WIDTH 80
 #define VGA_HEIGHT 25
+#define VGA_HISTORY_LINES 100
 
-#define VGA_TEXT_BUFFER 0xb8000u
+#define VGA_TEXT_BUFFER 0xC00B8000
 
 extern uint16_t cursor_pos;
 
@@ -60,7 +61,8 @@ void	vga_init(void);
 void	vga_put(const char c, uint8_t attrib);
 void	vga_puts(const char *str, uint32_t len, uint8_t attrib);
 void	vga_clear_screen(void);
-void	vga_scroll_screen(void);
+void    vga_scroll_up(void);
+void    vga_scroll_down(void);
 
 void		enable_cursor(uint8_t cursor_start, uint8_t cursor_end);
 void		move_cursor(uint16_t pos);

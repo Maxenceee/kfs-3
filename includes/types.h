@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgama <mgama@student.42lyon.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/20 14:25:29 by mgama             #+#    #+#             */
-/*   Updated: 2026/04/23 13:25:09 by mgama            ###   ########.fr       */
+/*   Created: 2026/05/18 11:04:59 by mgama             #+#    #+#             */
+/*   Updated: 2026/06/05 15:53:13 by mgama            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,11 @@
 
 typedef unsigned char   uint8_t;
 typedef unsigned short  uint16_t;
-typedef unsigned int    uint32_t;
+typedef unsigned int	uint32_t;
 
-typedef char            int8_t;
-typedef short           int16_t;
-typedef int             int32_t;
+typedef char			int8_t;
+typedef short			int16_t;
+typedef int				int32_t;
 
 typedef uint32_t		  size_t;
 
@@ -32,6 +32,8 @@ typedef uint32_t		  size_t;
 #define INT8_MAX 127
 
 #define SIZE_MAX UINT32_MAX
+
+#define NULL ((void *)0)
 
 #ifndef __dead2
 #if defined(__GNUC__) || defined(__clang__)

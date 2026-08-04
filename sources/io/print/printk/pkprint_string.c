@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pkprint_string_bonus.c                            :+:      :+:    :+:   */
+/*   pkprint_string.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgama <mgama@student.42lyon.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2022/11/19 20:07:51 by mgama             #+#    #+#             */
-/*   Updated: 2026/04/23 13:03:25 by mgama            ###   ########.fr       */
+/*   Created: 2026/05/19 10:59:07 by mgama             #+#    #+#             */
+/*   Updated: 2026/05/19 10:59:08 by mgama            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static void	pkprint_spaces(char *str, int *count, t_flags flags)
 {
 	uint32_t	len;
 
-	len = pkstrlen(str);
+	len = kstrlen(str);
 	if (flags.dot >= 0)
 	{
 		pkprint_width(flags.dot, len, 0, count, flags.attrib);
@@ -52,7 +52,7 @@ void	pkprint_str(char *s, int *count, t_flags flags)
 			return (pkprint_width(flags.width, 0, 0, count, flags.attrib));
 		s = "(null)";
 	}
-	len = pkstrlen(s);
+	len = kstrlen(s);
 	if (flags.dot >= 0 && (uint32_t)flags.dot > len)
 		flags.dot = len;
 	if (flags.minus == 1)
